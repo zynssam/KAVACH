@@ -1,0 +1,9 @@
+numpy
+fastapi
+uvicorn
+python-dotenv
+pandas
+openpyxl
+pydantic
+pytest
+httpx
