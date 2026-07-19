@@ -8,6 +8,9 @@ import pandas as pd
 from datetime import date, datetime, time
 from typing import Optional, Dict, Any, List
 
+from dotenv import load_dotenv
+load_dotenv() # Load variables from .env file
+
 from fastapi import FastAPI, APIRouter, HTTPException, Depends, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse
