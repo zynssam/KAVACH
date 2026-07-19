@@ -357,7 +357,9 @@ export default function App() {
             context: metadata.context,
             suggestions: metadata.suggestions,
             lastResults: metadata.last_results,
-            lastFocusedCaseId: metadata.last_focused_case_id
+            lastFocusedCaseId: metadata.last_focused_case_id,
+            map_available: metadata.map_available,
+            map_points: metadata.map_points
           };
         }
         return m;
@@ -378,7 +380,9 @@ export default function App() {
                 context: metadata.context,
                 suggestions: metadata.suggestions,
                 lastResults: metadata.last_results,
-                lastFocusedCaseId: metadata.last_focused_case_id
+                lastFocusedCaseId: metadata.last_focused_case_id,
+                map_available: metadata.map_available,
+                map_points: metadata.map_points
               }
             ]
           };

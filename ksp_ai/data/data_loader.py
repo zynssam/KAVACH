@@ -25,6 +25,13 @@ import pandas as pd
 DATA_PATH = os.path.join(os.path.dirname(__file__), "South Crime Details.xlsx")
 
 
+def normalize_station(name: str | None) -> str:
+    """Normalize police station names for consistent comparison across pipelines."""
+    if name is None or (isinstance(name, float) and pd.isna(name)):
+        return ""
+    return str(name).strip().casefold()
+
+
 def _parse_date_cell(value) -> Optional[date]:
     """Dataset stores dates inconsistently (some as Excel datetimes, some as
     'DD/MM/YYYY' strings, and a handful as corrupt values). Normalize all of
@@ -127,7 +134,10 @@ class CrimeDataStore:
         result = self.df
 
         if filters.get("police_station"):
-            result = result[result["Police Station"] == filters["police_station"]]
+            needle = normalize_station(filters["police_station"])
+            result = result[
+                result["Police Station"].map(normalize_station) == needle
+            ]
         if filters.get("crime_type"):
             result = result[result["Type"] == filters["crime_type"]]
         if filters.get("year"):

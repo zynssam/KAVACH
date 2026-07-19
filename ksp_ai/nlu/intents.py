@@ -52,6 +52,7 @@ _RULES: list[tuple[str, Intent, float]] = [
     (r"\bsuspect\b", Intent.SEARCH_SUSPECT, 0.8),
     (r"\banaly(sis|tics)\b|\bstatistics\b|\bhow\s+many\b|\bcount\b", Intent.CRIME_ANALYTICS, 0.75),
     (r"\b(show|find|list|search|any)\b.*\b(case|fir|report|complaint|record)s?\b", Intent.SEARCH_FIR, 0.75),
+    (r"\b(case|fir|report|complaint|record)s?\b.*\b(in|at|near|took\s+place)\b", Intent.SEARCH_FIR, 0.75),
     (r"\b(theft|robbery|murder|assault|rape|kidnap|snatching|burglary)\b", Intent.SEARCH_FIR, 0.6),
 ]
 

@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 
 # Setup path so we can import ksp_ai modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "ksp_ai")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "geo_intelligence")))
 
 try:
     from chatbot import KSPChatbot
@@ -235,13 +236,18 @@ async def chat_stream(req: ChatRequest):
 
             # Package and yield final metadata block
             import json
+            from geo_intent import enrich_with_map_data
+            map_data = enrich_with_map_data(bot.memory.last_results, message, bot.memory.context)
+            
             meta_payload = {
                 "type": "metadata",
                 "session_id": actual_session_id,
                 "context": current_context,
                 "suggestions": suggestions_list,
                 "last_results": results_records,
-                "last_focused_case_id": clean_val(bot.memory.last_focused_case_id)
+                "last_focused_case_id": clean_val(bot.memory.last_focused_case_id),
+                "map_available": map_data["map_available"],
+                "map_points": map_data["map_points"]
             }
             yield f"{json.dumps(meta_payload)}\n"
 
@@ -414,6 +420,10 @@ def get_heatmap(filters: SearchFiltersModel):
 
 # Mount v1 router to application
 app.include_router(router)
+
+# Mount geo router to application
+from geo_router import geo_router
+app.include_router(geo_router)
 
 if __name__ == "__main__":
     import uvicorn

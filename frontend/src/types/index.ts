@@ -43,6 +43,8 @@ export interface Message {
   context?: SearchContext;
   lastFocusedCaseId?: string | null;
   isStreaming?: boolean;
+  map_available?: boolean;
+  map_points?: any[]; // Array of geocoded FIR points
 }
 
 export interface Vocabulary {

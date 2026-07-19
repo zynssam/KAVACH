@@ -15,6 +15,7 @@ import {
   RefreshCw 
 } from 'lucide-react';
 import { Message, CaseRecord } from '../types';
+import { ShowOnMapButton } from '../features/map-intelligence';
 
 interface MessageBubbleProps {
   message: Message;
@@ -368,6 +369,11 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
                   <RefreshCw className="w-3.5 h-3.5 text-teal-400" />
                   <span>Find Similar Cases</span>
                 </button>
+              )}
+
+              {/* Maps & Location Intelligence Integration */}
+              {message.map_available && message.map_points && message.map_points.length > 0 && (
+                <ShowOnMapButton mapPoints={message.map_points} />
               )}
             </div>
           )}

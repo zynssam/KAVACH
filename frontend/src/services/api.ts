@@ -41,6 +41,8 @@ export const streamChat = async (
     suggestions: string[];
     last_results: CaseRecord[];
     last_focused_case_id: string | null;
+    map_available?: boolean;
+    map_points?: any[];
   }) => void,
   onError: (error: string) => void
 ) => {
@@ -87,6 +89,8 @@ export const streamChat = async (
               suggestions: data.suggestions,
               last_results: data.last_results,
               last_focused_case_id: data.last_focused_case_id,
+              map_available: data.map_available,
+              map_points: data.map_points,
             });
           } else if (data.type === 'error') {
             onError(data.content);

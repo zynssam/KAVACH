@@ -86,6 +86,15 @@ class KSPChatbot:
 
         context = self.memory.context
 
+        # Station/crime-type-only utterances often classify as UNKNOWN even though
+        # valid search filters were extracted — run a FIR search instead of falling
+        # through to the generic "no matching records" response.
+        if effective_intent == Intent.UNKNOWN and (
+            context.police_station or context.crime_type or context.place_text or context.case_id
+        ):
+            effective_intent = Intent.SEARCH_FIR
+            context.intent = Intent.SEARCH_FIR.value
+
         clar = clarifier.check_clarification(effective_intent, context, self.memory)
         if clar.needs_clarification:
             self.memory.record("assistant", clar.question)
