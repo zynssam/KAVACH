@@ -1,0 +1,13 @@
+{
+	"command": "python3 server.py",
+	"build_path": "./api_backend",
+	"stack": "python_3_13",
+	"env_variables": {
+		"ALLOWED_ORIGINS": "https://kavach-60080183245.development.catalystserverless.in",
+		"SESSION_TTL_SECONDS": "1800"
+	},
+	"memory": 512,
+	"scripts": {
+		"preserve": "pip install -r requirements.txt"
+	}
+}

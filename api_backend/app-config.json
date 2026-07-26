@@ -1,0 +1,13 @@
+{
+  "command": "python3 server.py",
+  "stack": "python_3_13",
+  "buildPath": "C:\\Users\\user\\Desktop\\KAVACH-2-master-fixed\\KAVACH-2-master\\api_backend",
+  "memory": 512,
+  "env_variables": {
+    "ALLOWED_ORIGINS": "https://kavach-60080183245.development.catalystserverless.in",
+    "SESSION_TTL_SECONDS": "1800"
+  },
+  "scripts": {
+    "preserve": "pip install -r requirements.txt"
+  }
+}
