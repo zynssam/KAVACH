@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pytest_cache/
+.pytest_cache/
+.python-version
+venv/
+ENV/
+env/
+.venv/
+.cache/
+*.sqlite3
+*.db
+*.db-journal
+
+# VS Code
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+.DS_Store
+
+# Catalyst / Zoho
+catalyst-config.json
+catalyst.json
+client/client-package.json
+functions/**/node_modules/
+functions/**/dist/
+functions/**/build/
+
+# Generated files
+dist/
+build/
+coverage/
+*.log
+*.tmp
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# JetBrains
+.idea/
+
+# Python virtual environments
+pip-wheel-metadata/
+*.egg-info/
+*.egg
+
+# Ignore local secret files
+.env
+.env.*

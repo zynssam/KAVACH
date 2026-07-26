@@ -1,0 +1,12 @@
+fastapi==0.111.0
+uvicorn==0.30.1
+python-dotenv==1.0.1
+pydantic==2.8.2
+numpy==2.1.0
+pandas==2.2.0
+openpyxl==3.1.1
+requests==2.32.0
+# BUG FIX: server.py's /cases/{case_id}/export/pdf route imports reportlab
+# to render the PDF, but reportlab was never listed here, so that endpoint
+# would raise ImportError -> 500 for every request in a clean environment.
+reportlab==4.2.2
