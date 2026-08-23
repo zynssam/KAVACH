@@ -72,6 +72,12 @@ service (a container/Docker image, a VM with a process manager, a PaaS such as R
 The entrypoint is `api_backend/server.py` (or `server.py` at the project root, which just re-exports the same
 `app` object), and it honours the `PORT` environment variable if your platform assigns one dynamically.
 
+`api_backend/runtime.txt` pins the Python version to `3.12.7` for platforms that read it (e.g. Render). This
+matters because `pandas==2.2.0` (pinned in `requirements.txt`) doesn't ship prebuilt wheels for very new
+Python versions — without the pin, some platforms will default to the newest available Python, pip will try
+to compile pandas from source, and that source build fails against newer compilers. If you deploy somewhere
+that doesn't read `runtime.txt`, set the platform's Python version setting to 3.11 or 3.12 directly instead.
+
 Example with a plain container/VM:
 
 ```bash
@@ -116,3 +122,7 @@ public origin so the built app knows where to send API requests.
   key from unbounded call volume.
 - If `/api/geo/admin/refresh` returns `401`, either omit `ADMIN_API_KEY` in your environment for local
   dev, or include a matching `X-Admin-Key: <key>` header on the request.
+- If the build fails while compiling `pandas` from source (a wall of `Cython`/`ninja`/`meson` errors ending
+  in `error: metadata-generation-failed`), your platform picked a newer Python version than pandas 2.2.0
+  has prebuilt wheels for. Pin the Python version — `api_backend/runtime.txt` does this for Render
+  automatically; on other platforms, set the Python version setting to 3.11 or 3.12.
