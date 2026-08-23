@@ -5,11 +5,5 @@ numpy
 pandas
 openpyxl
 requests
-# BUG FIX: server.py's /cases/{case_id}/export/pdf route imports reportlab
-# to render the PDF, but reportlab was never listed here, so that endpoint
-# would raise ImportError -> 500 for every request in a clean environment.
 reportlab
 dotenv
-# Per-IP rate limiting for /api/v1/chat/stream (guards the Anthropic API
-# key from unbounded call volume if the URL is ever exposed publicly).
-slowapi
