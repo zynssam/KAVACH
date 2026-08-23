@@ -44,6 +44,16 @@
   box-shadow: 0 0 20px 2px rgba(71, 91, 176, 0.15);
 }
 
+/* Visible keyboard focus state for accessibility -- interactive elements
+   had no focus indicator at all, which fails keyboard/screen-reader
+   navigation (a real concern for a shared/console-style police workstation
+   where officers may not always use a mouse). */
+:focus-visible {
+  outline: 2px solid var(--color-police-400);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 /* Base style overrides */
 body {
   background-color: var(--color-slate-950);

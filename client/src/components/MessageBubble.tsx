@@ -392,6 +392,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
                 <>
                   <button 
                     onClick={handleCopy} 
+                    aria-label={copied ? 'Copied to clipboard' : 'Copy response'}
                     className="hover:text-slate-300 cursor-pointer flex items-center space-x-0.5 transition-colors"
                   >
                     {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
@@ -400,12 +401,16 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
                   <div className="w-px h-2.5 bg-slate-850" />
                   <button 
                     onClick={() => setFeedback(feedback === 'up' ? null : 'up')}
+                    aria-label="Good response"
+                    aria-pressed={feedback === 'up'}
                     className={`hover:text-emerald-500 cursor-pointer transition-colors ${feedback === 'up' ? 'text-emerald-500' : ''}`}
                   >
                     <ThumbsUp className="w-3 h-3" />
                   </button>
                   <button 
                     onClick={() => setFeedback(feedback === 'down' ? null : 'down')}
+                    aria-label="Poor response"
+                    aria-pressed={feedback === 'down'}
                     className={`hover:text-rose-500 cursor-pointer transition-colors ${feedback === 'down' ? 'text-rose-500' : ''}`}
                   >
                     <ThumbsDown className="w-3 h-3" />

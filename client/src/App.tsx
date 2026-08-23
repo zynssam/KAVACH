@@ -636,6 +636,7 @@ export default function App() {
           <div className="flex items-center space-x-3">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
+              aria-label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
               className="p-1.5 rounded-lg border border-slate-800 bg-slate-950/40 text-slate-400 hover:text-white cursor-pointer hover:bg-slate-850 transition-colors"
             >
               {sidebarOpen ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -650,14 +651,24 @@ export default function App() {
           <div className="flex items-center space-x-4">
 
             {/* Bell notification badge */}
-            <div className="relative cursor-pointer text-slate-400 hover:text-white transition-colors">
+            <div
+              className="relative cursor-pointer text-slate-400 hover:text-white transition-colors"
+              role="button"
+              tabIndex={0}
+              aria-label="Notifications, 2 unread"
+            >
               <Bell className="w-4 h-4" />
               <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-rose-500 border border-slate-900 text-[8px] font-bold flex items-center justify-center text-white">
                 2
               </span>
             </div>
 
-            <Settings className="w-4 h-4 text-slate-400 hover:text-white transition-colors cursor-pointer" />
+            <Settings
+              className="w-4 h-4 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              role="button"
+              tabIndex={0}
+              aria-label="Settings"
+            />
 
             {/* Officer Profile Badge */}
             <div className="flex items-center space-x-2 pl-2 border-l border-slate-800">
@@ -705,10 +716,10 @@ export default function App() {
                   </div>
 
                   <div className="font-sans">
-                    <h2 className="text-xl font-extrabold text-slate-100">KSP Intelligence Command Center</h2>
+                    <h2 className="text-xl font-extrabold text-slate-100">Ask the crime database anything</h2>
                     <p className="text-xs text-slate-400 mt-2 leading-relaxed max-w-lg">
-                      Enter natural queries below to extract FIR records from the South Bengaluru crime log.
-                      You can filter by police station, crime types, years, specific landmarks, or ask for trends and hotspots.
+                      Plain-language questions in, real FIR records out — no guesswork. Filter by station,
+                      crime type, year, or landmark, or ask for trends and hotspots across South Bengaluru.
                     </p>
                   </div>
 
@@ -752,6 +763,7 @@ export default function App() {
                 <button
                   type="button"
                   title="Voice command (unavailable)"
+                  aria-label="Voice command (unavailable)"
                   className="p-2 rounded-xl text-slate-500 hover:text-slate-400 hover:bg-slate-950/40 cursor-not-allowed"
                 >
                   <Mic className="w-4 h-4" />
@@ -762,6 +774,7 @@ export default function App() {
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   placeholder="Ask KSP Assistant... (e.g. 'show burglary cases in Jayanagar for 2018')"
+                  aria-label="Message KSP Assistant"
                   rows={1}
                   disabled={isProcessing}
                   onKeyDown={(e) => {
@@ -777,6 +790,7 @@ export default function App() {
                 <button
                   type="button"
                   title="Attach evidence file (unavailable)"
+                  aria-label="Attach evidence file (unavailable)"
                   className="p-2 rounded-xl text-slate-500 hover:text-slate-400 hover:bg-slate-950/40 cursor-not-allowed mr-1"
                 >
                   <Paperclip className="w-4 h-4" />
@@ -787,6 +801,7 @@ export default function App() {
                   type="button"
                   onClick={() => handleSendMessage(inputText)}
                   disabled={isProcessing || !inputText.trim()}
+                  aria-label="Send message"
                   className={`p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer ${inputText.trim() && !isProcessing
                       ? 'bg-police-600 text-white hover:bg-police-500 hover:shadow-[0_0_10px_rgba(71,91,176,0.3)]'
                       : 'bg-slate-800 text-slate-600 cursor-not-allowed'
@@ -810,6 +825,7 @@ export default function App() {
             {/* Drawer Toggler tab */}
             <button
               onClick={() => setDrawerOpen(!drawerOpen)}
+              aria-label={drawerOpen ? 'Collapse case details panel' : 'Expand case details panel'}
               className="absolute top-1/2 -left-3.5 -translate-y-1/2 p-1 rounded-l bg-slate-900 border border-slate-800 border-r-transparent text-slate-400 hover:text-white cursor-pointer z-35"
             >
               {drawerOpen ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
