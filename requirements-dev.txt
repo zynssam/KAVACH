@@ -1,0 +1,11 @@
+# Test/development-only dependencies. Install with:
+#   pip install -r requirements.txt -r requirements-dev.txt
+#
+# BUG FIX: geo_intelligence/tests/test_geo_query.py and
+# ksp_ai/tests/test_chatbot.py use pytest, and the geo_query tests use
+# fastapi.testclient.TestClient (which requires httpx to be installed).
+# Neither pytest nor httpx was listed anywhere in the repo, so running the
+# existing test suite in a clean environment failed at collection time with
+# ModuleNotFoundError before a single test could run.
+pytest==8.3.2
+httpx==0.27.2
