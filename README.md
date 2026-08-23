@@ -1,7 +1,23 @@
 # KAVACH
 Knowledge-based AI for Verification And Crime Handling. Intelligent Conversational AI for KSP Crime Database
 
+**Live demo:** [https://kavach-vert.vercel.app/](https://kavach-vert.vercel.app/) — frontend on Vercel, backend on Render.
+
 > See [FIXES_README.md](FIXES_README.md) for a list of bugs that were found and fixed in this codebase.
+
+## Screenshots
+
+**Dashboard / quick-action home**
+
+![Dashboard home](assets/homepage.png)
+
+**Crime map — marker view**
+
+![Crime map markers](assets/marker.png)
+
+**Crime map — heatmap view**
+
+![Crime map heatmap](assets/hotspot.png)
 
 ## Project structure
 
@@ -90,6 +106,9 @@ Or directly with uvicorn:
 ```bash
 uvicorn api_backend.server:app --host 0.0.0.0 --port 8000
 ```
+
+This project's own deployment: backend on **Render**, frontend on **Vercel**, live at
+[https://kavach-vert.vercel.app/](https://kavach-vert.vercel.app/).
 
 ## 5. Environment variables
 
